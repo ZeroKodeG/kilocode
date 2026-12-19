@@ -19,7 +19,8 @@ Still stumped after reading this? Come find us in discord at #vscode.
 
 ### Where did code indexing go?
 
-Code indexing is temporarily unavailable in the new extension. It is actively being worked on and is expected to return soon. Please follow [this issue](https://github.com/Kilo-Org/kilocode/issues/6144)
+Codebase indexing is available in **Settings → Indexing**. It is opt-in: choose **Global** under **Configuration scope** and turn on **Enable globally** to index every workspace, or choose **Local** and turn on **Enable for this project** to index only the current workspace. You can also configure it in `kilo.jsonc`.
+See the [Codebase Indexing documentation](/docs/customize/context/codebase-indexing) for setup details.
 
 ### How do checkpoints work in the new extension?
 
@@ -31,13 +32,19 @@ See the [Checkpoints documentation](/docs/code-with-ai/features/checkpoints) for
 ### Where is the auto-approve settings UI?
 
 The old auto-confirm commands UI has been replaced by a granular per-tool permission system.
-Open **Settings → Auto Approve** to configure each tool (bash, read, edit, glob, grep, etc.) with **Allow**, **Ask**, or **Deny**.
-There is no longer a separate command allowlist — shell execution is controlled by the `bash` tool permission.
+Open **Settings → Auto-Approve** to configure each tool (bash, read, edit, glob, grep, etc.) with **Allow**, **Ask**, or **Deny**.
+For granular exceptions, add per-command or per-path rules in the **Manage Auto-Approve Rules** section of the settings UI or under the `permission` key in `kilo.jsonc`. For example, allow `git *` for `bash` while prompting for everything else, or ask for `*.env` files while allowing other reads.
 See [Auto-Approving Actions](/docs/getting-started/settings/auto-approving-actions) for more information.
 
 ### Is the context progress graph still available?
 
-The context progress graph will be [added soon](https://github.com/Kilo-Org/kilocode/issues/8210) for users who like to see it.
+Yes — the context progress graph (also known as the task timeline) is now available. It appears at the top of the chat panel and shows:
+
+- **Timeline bars** — colored bars representing session activity (different colors for read, write, tool, error, and text parts)
+- **Context window progress** — a three-segment bar showing used, reserved, and available tokens, with a visual indicator when usage exceeds 50%
+- **Token breakdown** — input, output, cache writes, and cache reads display
+
+You can expand or collapse the graph — your preference is saved in the `kilo-code.new.showTaskTimeline` setting.
 
 ### I like to closely monitor and approve the behavior of the agent. How can I do that better in the new version?
 
@@ -56,10 +63,11 @@ Modes have been renamed to Agents in the new extension. You can set the default 
 
 Each message that caused file changes shows a **diff badge** in the chat — click it to open the Diff Viewer and review what changed.
 The Agent Manager also includes a built-in diff reviewer that shows every change file by file, in unified or split view.
+For Markdown files, use the eye/code toggle in the file header to switch between rendered Markdown and the raw diff.
 
 ### How do I do code reviews in the new extension?
 
-You can now trigger local AI-powered code reviews directly by using two commands: **`/local-review`** to review all changes on your current branch vs the base branch, and **`/local-review-uncommitted`** to review staged and unstaged changes.
+You can now trigger local AI-powered code reviews directly with **`/review`**. With no arguments, it reviews staged, unstaged, and untracked changes. Use **`/review uncommitted [guidance]`** for explicit uncommitted review, **`/review branch [base] [guidance]`** for branch review, **`/review <commit-hash>`** for a commit, or **`/review <PR URL or number>`** for a pull request.
 See the [Code Reviews](/docs/automate/code-reviews/overview) documentation for the full setup and options.
 
 ### How can I see the cost of each model?
